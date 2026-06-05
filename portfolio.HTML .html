@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Njiavut Mouliom Souleman — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --violet:       #1a1a2e;
+      --violet-light: #d4af37;
+      --violet-pale:  #f5f0e0;
+      --violet-dark:  #0d0d1a;
+      --white:        #ffffff;
+      --off-white:    #fafaf7;
+      --gray-100:     #f2efe8;
+      --gray-400:     #9ca3af;
+      --gray-600:     #6b7280;
+      --gray-900:     #111111;
+      --accent:       #d4af37;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--gray-900);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 6%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+      animation: slideDown .6s ease both;
+    }
+    @keyframes slideDown { from { transform: translateY(-100%); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--violet);
+      letter-spacing: -.5px;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      text-decoration: none; font-size: .9rem; font-weight: 500;
+      color: var(--gray-600); transition: color .25s;
+      position: relative;
+    }
+    nav ul a::after {
+      content:''; position:absolute; bottom:-4px; left:0; right:0;
+      height:2px; background:var(--violet);
+      transform: scaleX(0); transition: transform .25s;
+    }
+    nav ul a:hover { color: var(--violet); }
+    nav ul a:hover::after { transform: scaleX(1); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 6% 4rem;
+      gap: 3rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* déco arrière-plan */
+    #hero::before {
+      content:'';
+      position:absolute; top:-200px; right:-200px;
+      width:600px; height:600px; border-radius:50%;
+      background: radial-gradient(circle, var(--violet-pale) 0%, transparent 70%);
+      z-index:0;
+    }
+    #hero::after {
+      content:'';
+      position:absolute; bottom:-100px; left:-100px;
+      width:400px; height:400px; border-radius:50%;
+      background: radial-gradient(circle, rgba(245,158,11,.12) 0%, transparent 70%);
+      z-index:0;
+    }
+
+    .hero-text { position: relative; z-index:1; }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--violet-pale);
+      color: var(--violet);
+      font-size: .8rem; font-weight: 600;
+      padding: .35rem 1rem; border-radius: 50px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900; line-height: 1.15;
+      color: var(--gray-900);
+      animation: fadeUp .7s .35s ease both;
+    }
+    .hero-text h1 em {
+      font-style: normal; color: var(--violet);
+    }
+
+    .hero-text p {
+      margin-top: 1.4rem;
+      font-size: 1.05rem; line-height: 1.75;
+      color: var(--gray-600); max-width: 480px;
+      animation: fadeUp .7s .5s ease both;
+    }
+
+    .hero-btns {
+      margin-top: 2.2rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .7s .65s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .8rem 2rem; border-radius: 50px;
+      font-size: .9rem; font-weight: 600;
+      text-decoration: none; transition: all .25s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--violet); color: #d4af37;
+      box-shadow: 0 4px 20px rgba(212,175,55,.2);
+    }
+    .btn-primary:hover { background: var(--violet-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,175,55,.3); }
+    .btn-outline {
+      background: transparent; color: var(--violet);
+      border: 2px solid var(--violet-light);
+    }
+    .btn-outline:hover { background: var(--violet-pale); transform: translateY(-2px); }
+
+    /* avatar */
+    .hero-visual {
+      position: relative; z-index:1;
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .avatar-ring {
+      width: 320px; height: 320px; border-radius: 50%;
+      background: linear-gradient(135deg, #1a1a2e, #d4af37, #f5f0e0);
+      box-shadow: 0 20px 60px rgba(212,175,55,.25);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
+    .avatar-inner {
+      width:100%; height:100%; border-radius:50%;
+      background: var(--gray-100);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .5rem;
+    }
+    .avatar-inner svg { width: 100px; height: 100px; opacity: .6; }
+    .avatar-inner span { font-size:.85rem; font-weight:600; color:var(--violet); }
+
+    /* stats */
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 2.8rem;
+      animation: fadeUp .7s .8s ease both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--violet);
+      line-height: 1;
+    }
+    .stat-label { font-size: .78rem; color: var(--gray-400); margin-top: .2rem; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 6%; }
+    .section-tag {
+      display: inline-block;
+      background: var(--violet-pale); color: var(--violet);
+      font-size: .78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: .3rem .9rem; border-radius: 50px; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; color: var(--gray-900); line-height: 1.2;
+    }
+    .section-title em { font-style: normal; color: var(--violet); }
+    .section-sub {
+      margin-top: .8rem; font-size: 1rem; color: var(--gray-600); line-height: 1.7; max-width: 560px;
+    }
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ── À PROPOS ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-card {
+      background: var(--gray-100);
+      border-radius: 24px; padding: 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .about-card::before {
+      content:''; position:absolute; top:-40px; right:-40px;
+      width:120px; height:120px; border-radius:50%;
+      background: var(--violet-pale);
+    }
+    .about-card p {
+      font-size: 1rem; line-height: 1.85; color: var(--gray-600);
+      position: relative; z-index:1;
+    }
+    .about-info { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .info-row {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--white); border-radius: 12px; padding: .9rem 1.2rem;
+      box-shadow: 0 2px 10px rgba(124,58,237,.06);
+    }
+    .info-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--violet-pale); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .info-text strong { display:block; font-size:.88rem; color:var(--gray-900); font-weight:600; }
+    .info-text span { font-size:.8rem; color:var(--gray-400); }
+
+    /* ── COMPÉTENCES ── */
+    #skills { background: var(--off-white); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--white); border-radius: 20px; padding: 1.8rem;
+      border: 1.5px solid rgba(124,58,237,.1);
+      transition: all .3s; cursor: default;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(212,175,55,.15);
+      border-color: var(--violet-light);
+    }
+    .skill-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .skill-name { font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: .4rem; }
+    .skill-desc { font-size: .82rem; color: var(--gray-400); line-height: 1.5; margin-bottom: 1rem; }
+    .skill-bar-bg {
+      height: 6px; background: var(--gray-100); border-radius: 50px; overflow: hidden;
+    }
+    .skill-bar {
+      height: 100%; border-radius: 50px;
+      background: linear-gradient(90deg, var(--violet), var(--violet-light));
+      transition: width 1.4s ease;
+    }
+
+    /* ── PROJETS ── */
+    #projects { background: var(--white); }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+    }
+    .project-card {
+      border-radius: 24px; overflow: hidden;
+      border: 1.5px solid rgba(124,58,237,.1);
+      transition: all .3s;
+      background: var(--white);
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(212,175,55,.2);
+    }
+    .project-thumb {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .project-thumb-ecom {
+      background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 50%, #f59e0b 100%);
+    }
+    .project-thumb-label {
+      position: absolute; bottom: 12px; right: 12px;
+      background: rgba(255,255,255,.2); backdrop-filter: blur(8px);
+      color: #fff; font-size: .72rem; font-weight: 600;
+      padding: .3rem .75rem; border-radius: 50px;
+      border: 1px solid rgba(255,255,255,.3);
+    }
+    .project-body { padding: 1.8rem; }
+    .project-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .project-tag {
+      font-size: .72rem; font-weight: 600;
+      background: var(--violet-pale); color: var(--violet);
+      padding: .25rem .7rem; border-radius: 50px;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--gray-900);
+      margin-bottom: .6rem;
+    }
+    .project-desc { font-size: .88rem; color: var(--gray-600); line-height: 1.7; }
+    .project-links { margin-top: 1.4rem; display: flex; gap: .75rem; }
+    .project-link {
+      font-size: .82rem; font-weight: 600; text-decoration: none;
+      padding: .5rem 1.1rem; border-radius: 50px;
+      transition: all .2s;
+    }
+    .project-link-primary {
+      background: var(--violet); color: #fff;
+    }
+    .project-link-primary:hover { background: var(--violet-dark); }
+    .project-link-secondary {
+      background: var(--violet-pale); color: var(--violet);
+    }
+    .project-link-secondary:hover { background: var(--violet-light); color: #fff; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 60%, #2a2a4a 100%);
+      color: #fff; text-align: center;
+    }
+    #contact .section-tag { background: rgba(255,255,255,.15); color: #fff; }
+    #contact .section-title { color: #fff; }
+    #contact .section-title em { color: var(--accent); }
+    #contact .section-sub { color: rgba(255,255,255,.75); margin: 0 auto; }
+
+    .contact-cards {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      justify-content: center; margin-top: 3rem;
+    }
+    .contact-card {
+      background: rgba(255,255,255,.1); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px; padding: 1.8rem 2.2rem;
+      text-align: center; min-width: 180px;
+      transition: all .3s;
+    }
+    .contact-card:hover {
+      background: rgba(255,255,255,.2); transform: translateY(-5px);
+    }
+    .contact-card-icon { font-size: 1.8rem; margin-bottom: .6rem; }
+    .contact-card-label { font-size: .78rem; opacity: .7; margin-bottom: .3rem; text-transform: uppercase; letter-spacing: 1px; }
+    .contact-card-value { font-size: .92rem; font-weight: 600; }
+
+    .contact-btn {
+      margin-top: 2.5rem;
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--accent); color: #0d0d1a;
+      padding: .95rem 2.4rem; border-radius: 50px;
+      font-weight: 700; font-size: .95rem; text-decoration: none;
+      transition: all .25s;
+      box-shadow: 0 6px 24px rgba(212,175,55,.4);
+    }
+    .contact-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(212,175,55,.5); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gray-900); color: rgba(255,255,255,.5);
+      text-align: center; padding: 1.8rem;
+      font-size: .82rem;
+    }
+    footer span { color: var(--violet-light); font-weight: 600; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity:0; transform:translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; text-align: center; padding-top: 6rem; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { order: -1; }
+      .avatar-ring { width: 220px; height: 220px; }
+      .about-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">NMS<span>.</span></div>
+  <ul>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-tag">👋 Bienvenue sur mon portfolio</div>
+    <h1>Njiavut Mouliom<br/><em>Souleman</em></h1>
+    <p>Étudiant en Génie Informatique à l'Institut Universitaire des Technologies, passionné d'informatique et de la création d'expériences numériques modernes.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">Voir mes projets →</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">1+</div><div class="stat-label">Projet réalisé</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Ans d'études</div></div>
+      <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Technologies</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="avatar-inner">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="38" r="18" fill="#d4af37" opacity=".8"/>
+          <ellipse cx="50" cy="80" rx="30" ry="18" fill="#1a1a2e" opacity=".6"/>
+        </svg>
+        <span style="color:#d4af37">NMS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-tag">À propos</div>
+    <h2 class="section-title">Qui suis-<em>je</em> ?</h2>
+    <p class="section-sub">Étudiant motivé, curieux et passionné par les technologies du web et des systèmes d'information.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card reveal">
+      <p>Je suis <strong>Njiavut Mouliom Souleman</strong>, étudiant en Génie Informatique à l'Institut Universitaire des Technologies. Passionné d'informatique, je m'investis dans chaque projet avec rigueur et créativité.</p>
+      <p style="margin-top:1rem;">Mon parcours m'a permis d'acquérir des compétences en programmation web, en modélisation de systèmes d'information (méthode Merise), en gestion de projet et en conception UX/UI.</p>
+    </div>
+    <div class="reveal">
+      <div class="about-info">
+        <div class="info-row">
+          <div class="info-icon">🎓</div>
+          <div class="info-text">
+            <strong>Institut Universitaire des Technologies</strong>
+            <span>Génie Informatique</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Cameroun</strong>
+            <span>Disponible pour des projets</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">💻</div>
+          <div class="info-text">
+            <strong>Développement Web</strong>
+            <span>HTML, CSS, JavaScript</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🎨</div>
+          <div class="info-text">
+            <strong>UX/UI Design</strong>
+            <span>Figma, Prototypage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-tag">Compétences</div>
+    <h2 class="section-title">Mes <em>technologies</em></h2>
+    <p class="section-sub">Les outils et langages que je maîtrise pour concevoir et développer des projets web.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML5</div>
+      <div class="skill-desc">Structure sémantique, accessibilité, formulaires</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">CSS3</div>
+      <div class="skill-desc">Flexbox, Grid, animations, design responsive</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-desc">Interactivité, manipulation du DOM, ES6+</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:65%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">SQL / Merise</div>
+      <div class="skill-desc">Modélisation de données, MCD, MCT, MLD</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:75%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🖼️</div>
+      <div class="skill-name">Figma</div>
+      <div class="skill-desc">Wireframes, prototypes, design UI</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">Cloud & Virtualisation</div>
+      <div class="skill-desc">Concepts IaaS, PaaS, SaaS, virtualisation</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:60%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-tag">Projets</div>
+    <h2 class="section-title">Mes <em>réalisations</em></h2>
+    <p class="section-sub">Des projets concrets développés dans le cadre de mes études et en autonomie.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-thumb project-thumb-ecom">
+        👗
+        <span class="project-thumb-label">E-commerce</span>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+          <span class="project-tag">JavaScript</span>
+        </div>
+        <div class="project-title">StyleShop — E-commerce Mode</div>
+        <div class="project-desc">Site de vente en ligne d'habits et chaussures. Catalogue produits, fiches articles, panier d'achat et interface utilisateur moderne.</div>
+        <div class="project-links">
+          <a href="#" class="project-link project-link-primary">Voir le site</a>
+          <a href="#" class="project-link project-link-secondary">Code source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #3b82f6 100%);">
+        🏫
+        <span class="project-thumb-label">Institutionnel</span>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+          <span class="project-tag">Multi-pages</span>
+        </div>
+        <div class="project-title">Site Web IUT Cameroun</div>
+        <div class="project-desc">Site institutionnel multi-pages pour l'IUT Cameroun. 12 pages HTML couvrant l'accueil, les filières, les contacts et les anciens étudiants.</div>
+        <div class="project-links">
+          <a href="#" class="project-link project-link-primary">Voir le site</a>
+          <a href="#" class="project-link project-link-secondary">Code source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background: linear-gradient(135deg, #064e3b 0%, #059669 50%, #6ee7b7 100%);">
+        🥦
+        <span class="project-thumb-label">En cours</span>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">Node.js</span>
+          <span class="project-tag">PostgreSQL</span>
+        </div>
+        <div class="project-title">Manger Bio — Plateforme Bio</div>
+        <div class="project-desc">Plateforme e-commerce de vente de produits bio et frais. Projet en cours de développement avec une architecture moderne full-stack.</div>
+        <div class="project-links">
+          <a href="#" class="project-link project-link-primary">En cours…</a>
+          <a href="#" class="project-link project-link-secondary">Code source</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Contact</div>
+    <h2 class="section-title">Travaillons <em>ensemble</em></h2>
+    <p class="section-sub">Disponible pour des projets, des collaborations ou simplement pour échanger.</p>
+  </div>
+  <div class="contact-cards reveal">
+    <div class="contact-card">
+      <div class="contact-card-icon">📧</div>
+      <div class="contact-card-label">Email</div>
+      <div class="contact-card-value">mouliomsouleman@icloud.com</div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">📍</div>
+      <div class="contact-card-label">Localisation</div>
+      <div class="contact-card-value">Cameroun</div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">🎓</div>
+      <div class="contact-card-label">Formation</div>
+      <div class="contact-card-value">IUT Cameroun</div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">💼</div>
+      <div class="contact-card-label">Disponibilité</div>
+      <div class="contact-card-value">Ouvert aux projets</div>
+    </div>
+  </div>
+  <a href="mailto:mouliomsouleman@icloud.com" class="contact-btn reveal">✉️ Envoyer un message</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Njiavut Mouliom Souleman</span> — Tous droits réservés · Étudiant en Génie Informatique</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Skill bars animation au scroll
+  const skillBars = document.querySelectorAll('.skill-bar');
+  const widths = [];
+  skillBars.forEach(bar => {
+    widths.push(bar.style.width);
+    bar.style.width = '0';
+  });
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = [...skillBars].indexOf(entry.target);
+        entry.target.style.width = widths[idx];
+      }
+    });
+  }, { threshold: 0.5 });
+  skillBars.forEach(bar => barObserver.observe(bar));
+</script>
+
+</body>
+</html>
